@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TETRIS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-layer"></div>
+
+  <div id="app">
+    <header id="header">
+      <h1>Camb TETRIS</h1>
+      <button id="start-btn">▶ スタート</button>
+    </header>
+
+    <div id="game-area">
+      <!-- メインボード -->
+      <div id="board-wrap">
+        <canvas id="board" width="200" height="400"></canvas>
+        <div id="overlay">
+          <div class="overlay-inner">
+            <h2 id="overlay-title">TETRIS</h2>
+            <p id="overlay-msg">スタートを押してください</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- サイドパネル -->
+      <div id="side-panel">
+        <div class="panel-box">
+          <div class="panel-label">NEXT</div>
+          <canvas id="next" width="80" height="80"></canvas>
+        </div>
+        <div class="panel-box">
+          <div class="panel-label">SCORE</div>
+          <div class="panel-value" id="score">0</div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-label">LEVEL</div>
+          <div class="panel-value" id="level">1</div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-label">LINES</div>
+          <div class="panel-value" id="lines">0</div>
+        </div>
+        <div class="panel-box hint-box">
+          <div class="panel-label">キーボード</div>
+          <div class="hint-line">← → 移動</div>
+          <div class="hint-line">↑ 回転</div>
+          <div class="hint-line">↓ 落とす</div>
+          <div class="hint-line">Space ハードドロップ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- スマホ用コントロール -->
+    <div id="controls">
+      <button class="ctrl-btn" id="btn-left">
+        <span class="ctrl-icon">◀</span>
+        <span class="ctrl-label">左</span>
+      </button>
+      <button class="ctrl-btn" id="btn-down">
+        <span class="ctrl-icon">▼</span>
+        <span class="ctrl-label">落とす</span>
+      </button>
+      <button class="ctrl-btn" id="btn-rotate">
+        <span class="ctrl-icon">↻</span>
+        <span class="ctrl-label">回転</span>
+      </button>
+      <button class="ctrl-btn" id="btn-right">
+        <span class="ctrl-icon">▶</span>
+        <span class="ctrl-label">右</span>
+      </button>
+    </div>
+
+    <!-- <p id="bg-hint">※ 背景・ブロック画像は <code>config.js</code> で変更できます</p> -->
+  </div>
+
+  <script src="config.js"></script>
+  <script src="tetris.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+/* ===========================
+   TETRIS — style.css
+   =========================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #0d0d1a;
+  --panel-bg: rgba(255, 255, 255, 0.06);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text-primary: #f0f0f0;
+  --text-secondary: rgba(255, 255, 255, 0.5);
+  --accent: #f388c6;
+  --radius: 10px;
+  --font: 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* 背景レイヤー（画像が設定されたとき用） */
+#bg-layer {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 16px 28px;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* ヘッダー */
+#header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+#header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(124, 111, 250, 0.5);
+}
+
+#start-btn {
+  padding: 8px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--panel-border);
+  background: rgba(124, 111, 250, 0.15);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+#start-btn:hover {
+  background: rgba(124, 111, 250, 0.35);
+}
+
+#start-btn:active {
+  transform: scale(0.97);
+}
+
+/* ゲームエリア */
+#game-area {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ボード */
+#board-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+#board {
+  display: block;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 6px;
+}
+
+/* オーバーレイ */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 18, 0.75);
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.overlay-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#overlay-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+#overlay-msg {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* サイドパネル */
+#side-panel {
+  width: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.panel-box {
+  background: var(--panel-bg);
+  border: 0.5px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.panel-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.panel-value {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+#next {
+  display: block;
+  margin: 0 auto;
+}
+
+.hint-box {
+  text-align: left;
+  padding: 8px 10px;
+}
+
+.hint-line {
+  font-size: 10px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* スマホコントロール */
+#controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.ctrl-btn {
+  width: 68px;
+  height: 60px;
+  border-radius: var(--radius);
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.1s, transform 0.1s;
+  font-family: var(--font);
+}
+
+.ctrl-btn:active {
+  background: rgba(124, 111, 250, 0.25);
+  transform: scale(0.95);
+}
+
+.ctrl-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.ctrl-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+/* ヒント文 */
+#bg-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+#bg-hint code {
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ===========================
+   レスポンシブ
+   =========================== */
+@media (max-width: 400px) {
+  #side-panel {
+    width: 90px;
+  }
+
+  .ctrl-btn {
+    width: 58px;
+    height: 54px;
+  }
+
+  #header h1 {
+    font-size: 22px;
+  }
+}
